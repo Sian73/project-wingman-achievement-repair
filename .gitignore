@@ -1,0 +1,10 @@
+/dist/
+/release/
+
+*.exe
+*.zip
+*.sav
+*.tmp
+
+.vscode/
+.idea/

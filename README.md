@@ -1,0 +1,62 @@
+# Project Wingman Difficulty Achievement Repair
+
+An offline Windows utility that safely repairs the hidden mission flags known to block difficulty achievements in *Project Wingman*.
+
+用于安全修复《Project Wingman》难度通关成就被隐藏任务记录阻塞问题的 Windows 离线工具。
+
+## Scope / 修复范围
+
+The tool changes only the Easy, Normal, Hard, and Mercenary flags belonging to these three unplayable records:
+
+本工具只会修改以下三个不可游玩记录的简单、普通、困难与佣兵难度标志：
+
+- `showfloor01`
+- `showfloor02`
+- `scenario_101`
+
+It does not modify real M1–M21 or MF_01–MF_06 completion progress, credits, aircraft, kill statistics, Conquest saves, or unrelated achievement fields.
+
+它不会修改 M1–M21 或 MF_01–MF_06 的真实通关进度，也不会修改资金、机体、击杀统计、Conquest 存档或其他成就字段。
+
+## Safety / 安全设计
+
+- Full `SaveGames` backup with per-file SHA-256 verification
+- Strict UE4.27 GVAS structure validation
+- Fixed-length `00 -> 01` byte patches only
+- Atomic replacement followed by parsing and hash verification
+- No network access, installer, administrator rights, or external runtime
+- Idempotent: a repaired save is not written again
+
+## Download / 下载
+
+Download the appropriate language package from the repository's **Releases** page. Each package contains the standalone Windows executable and its matching README.
+
+请在仓库的 **Releases** 页面下载对应语言版本。每个压缩包仅包含独立 Windows 程序与对应说明。
+
+## Build / 构建
+
+Requirements: Go 1.27 or later on Windows.
+
+```powershell
+go build -trimpath -ldflags "-s -w -H=windowsgui" -o PW-Achievement-Repair.exe .
+go build -trimpath -tags lang_en_us -ldflags "-s -w -H=windowsgui" -o PW-Achievement-Repair-en-US.exe .
+```
+
+The default build is Simplified Chinese. The `lang_en_us` build tag produces the English version.
+
+## Authorship / 作者与制作
+
+- Author / 作者：**朝山霰**
+- Created with / 使用：**OpenAI Codex**
+
+This project was designed, implemented, and tested by 朝山霰 with the assistance of OpenAI Codex. Codex is identified as the development tool, not as a copyright holder.
+
+本项目由朝山霰使用 OpenAI Codex 辅助设计、实现与测试。Codex 作为制作工具注明，不列为版权所有者。
+
+## License / 许可证
+
+Licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 朝山霰.
+
+This is an unofficial community project and is not affiliated with Sector D2, Humble Games, Valve, or OpenAI.

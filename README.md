@@ -22,10 +22,8 @@ It does not modify real M1–M21 or MF_01–MF_06 completion progress, credits, 
 
 The backup scope depends on the location of the selected save:
 
-- If the selected stat.sav is located directly inside a folder
-  named SaveGames, all regular files in that folder are backed up.
-- Otherwise, only the selected save file is backed up.
-  Other files in its parent directory are not copied.
+- Full `SaveGames` directory backup when the selected save is located directly inside a `SaveGames` folder; otherwise, only the selected save file is backed up. All backed-up files are verified using SHA-256.
+- 当所选存档直接位于 `SaveGames` 目录内时，备份该目录内的全部文件；否则仅备份所选存档文件。所有备份文件均经过 SHA-256 完整性验证。
 
 All backups are stored in:
 

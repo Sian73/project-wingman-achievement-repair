@@ -31,7 +31,7 @@ How to use
 
 1. Exit Project Wingman completely.
 2. Open PW-Achievement-Repair.exe.
-3. Drop stat.sav onto the window, or click "Choose stat.sav".
+3. Manually drop stat.sav onto the window, or click "Choose stat.sav" and select the file yourself. The program does not search for or select a save automatically.
 4. Confirm that the program identifies it as a valid Project Wingman save.
 5. Click "Back Up and Repair".
 6. After "Repair complete" appears, close the tool, launch the game from Steam, and continue playing normally.
@@ -43,33 +43,25 @@ Default save directory:
 Backup and rollback
 -------------------
 
-Before writing, the program backs up the entire SaveGames directory to:
+Before writing, the program chooses the backup scope from the selected file's location:
+
+- If the selected file is directly inside a directory named SaveGames, every regular file in that directory is backed up.
+- Otherwise, only the selected file is backed up.
+
+The backup is stored under:
 
 %LOCALAPPDATA%\PW-Achievement-Repair\Backups\timestamp\
 
-Every file is checked with SHA-256. The save is not written unless the backup matches the source.
+Every backed-up file is checked against its source with SHA-256. The selected save is not written unless the backup matches the source.
 
 To roll back:
 
 1. Exit the game completely.
 2. Open the matching timestamped backup directory.
-3. Copy the backed-up stat.sav over the original file in SaveGames.
+3. Restore the backed-up repaired file to the original location from which it was repaired, overwriting the current file.
 
 Safety design
 -------------
-The backup scope depends on the location of the selected save:
-
-- If the selected stat.sav is located directly inside a folder
-  named SaveGames, all regular files in that folder are backed up.
-- Otherwise, only the selected save file is backed up.
-  Other files in its parent directory are not copied.
-
-All backups are stored in:
-
-%LOCALAPPDATA%\PW-Achievement-Repair\Backups\timestamp\
-
-Each backed-up file is verified using SHA-256.
-If backup creation or verification fails, the repair is aborted.
 
 - Fully offline; the save is never uploaded.
 - No administrator rights required.

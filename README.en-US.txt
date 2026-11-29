@@ -57,6 +57,19 @@ To roll back:
 
 Safety design
 -------------
+The backup scope depends on the location of the selected save:
+
+- If the selected stat.sav is located directly inside a folder
+  named SaveGames, all regular files in that folder are backed up.
+- Otherwise, only the selected save file is backed up.
+  Other files in its parent directory are not copied.
+
+All backups are stored in:
+
+%LOCALAPPDATA%\PW-Achievement-Repair\Backups\timestamp\
+
+Each backed-up file is verified using SHA-256.
+If backup creation or verification fails, the repair is aborted.
 
 - Fully offline; the save is never uploaded.
 - No administrator rights required.

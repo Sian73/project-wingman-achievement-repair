@@ -20,7 +20,19 @@ It does not modify real M1–M21 or MF_01–MF_06 completion progress, credits, 
 
 ## Safety / 安全设计
 
-- Full `SaveGames` backup with per-file SHA-256 verification
+The backup scope depends on the location of the selected save:
+
+- If the selected stat.sav is located directly inside a folder
+  named SaveGames, all regular files in that folder are backed up.
+- Otherwise, only the selected save file is backed up.
+  Other files in its parent directory are not copied.
+
+All backups are stored in:
+
+%LOCALAPPDATA%\PW-Achievement-Repair\Backups\timestamp\
+
+Each backed-up file is verified using SHA-256.
+If backup creation or verification fails, the repair is aborted.
 - Strict UE4.27 GVAS structure validation
 - Fixed-length `00 -> 01` byte patches only
 - Atomic replacement followed by parsing and hash verification
